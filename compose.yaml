@@ -1,0 +1,49 @@
+name: "nitro"
+
+services:
+  server:
+    build:
+      context: "."
+      target: "start-server"
+    ports:
+      - "443:443"
+    environment:
+      DOMAIN_NAME: "${DOMAIN_NAME:?required}"
+      PRIVATE_KEY: "${PRIVATE_KEY:?required}"
+      SHORT_ID: "${SHORT_ID:?required}"
+      XHTTP_PATH: "${XHTTP_PATH:?required}"
+      CLIENTS_JSON: "${CLIENTS_JSON:?required}"
+    depends_on:
+      - "decoy"
+    restart: "unless-stopped"
+
+  decoy:
+    build:
+      context: "."
+      target: "start-decoy"
+    ports:
+      - "80:80"
+    environment:
+      DOMAIN_NAME: "${DOMAIN_NAME:?required}"
+    volumes:
+      - "lego_data:/var/lib/lego/"
+    depends_on:
+      - "manager"
+    restart: "unless-stopped"
+
+  manager:
+    build:
+      context: .
+      target: "start-manager"
+    environment:
+      ACME_SERVER: "${ACME_SERVER:-letsencrypt}"
+      DOMAIN_NAME: "${DOMAIN_NAME:?required}"
+      DOMAIN_EMAIL: "${DOMAIN_EMAIL:?required}"
+      YANDEX_CLOUD_FOLDER_ID: "${YANDEX_CLOUD_FOLDER_ID:?required}"
+      YANDEX_CLOUD_IAM_TOKEN: "${YANDEX_CLOUD_IAM_TOKEN:?required}"
+    volumes:
+      - "lego_data:/var/lib/lego"
+    restart: "unless-stopped"
+
+volumes:
+  lego_data:

@@ -8,8 +8,8 @@ set -eu
 : "${YANDEX_CLOUD_IAM_TOKEN:?required}"
 
 while :; do
-	if lego run \
-		--path /var/lib/lego \
+	if ./lego run \
+		--path /var/lib/lego/ \
 		--server "${ACME_SERVER:-letsencrypt}" \
 		--dns yandexcloud \
 		--email "$DOMAIN_EMAIL" \

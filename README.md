@@ -1,6 +1,6 @@
 # Nitro
 
-This repository contains Docker configuration for an Xray server and client. The client configuration is not yet implemented.
+A Docker Compose stack for running an Xray VLESS proxy.
 
 ## Installation
 
@@ -30,7 +30,7 @@ docker compose up -d --build
 
 Lego obtains the initial certificate via DNS-01 and renews it automatically.
 
-Do not commit `.env` or reuse the example client UUIDs.
+Do not reuse the example client UUIDs.
 
 ## Credits
 

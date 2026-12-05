@@ -42,7 +42,7 @@ services:
       YANDEX_CLOUD_FOLDER_ID: "${YANDEX_CLOUD_FOLDER_ID:?required}"
       YANDEX_CLOUD_IAM_TOKEN: "${YANDEX_CLOUD_IAM_TOKEN:?required}"
     volumes:
-      - "lego_data:/var/lib/lego"
+      - "lego_data:/var/lib/lego/"
     restart: "unless-stopped"
 
 volumes:
